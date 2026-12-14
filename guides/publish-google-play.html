@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to publish your HTML app on Google Play | Html2ExeApk</title>
+  <meta name="description" content="From the .aab file to a store listing: developer account, testing, app signing and the review.">
+  <meta property="og:title" content="How to publish your HTML app on Google Play | Html2ExeApk">
+  <meta property="og:description" content="From the .aab file to a store listing: developer account, testing, app signing and the review.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32">Html2ExeApk</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../">Converter</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap narrow">
+  <p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a></p>
+  <article class="doc">
+    <h1>How to publish your HTML app on Google Play</h1>
+
+    <p>Google Play needs an <b>.aab</b> file (Android App Bundle). Html2ExeApk makes one that is ready to upload. Google's rules change from time to time, so always check what Play Console tells you.</p>
+    <h2>1. Make the .aab</h2>
+    <ul>
+      <li>Tick <b>Google Play file (.aab)</b> in the <a href="../#tool">converter</a>.</li>
+      <li>Choose a good <b>App ID</b>, such as <code>com.yourname.coolgame</code>. It can never be changed after publishing.</li>
+      <li>Use your saved <b>signing key</b> and keep its backup safe. On Google Play it acts as your <b>upload key</b>.</li>
+    </ul>
+    <h2>2. Create a developer account</h2>
+    <p>Sign up at <b>play.google.com/console</b>. Google charges a one-time registration fee (25 US dollars at the time of writing) and checks your identity.</p>
+    <h2>3. Create the app and test it</h2>
+    <ol>
+      <li>In Play Console, click <b>Create app</b> and fill in the name, language and whether it's a game.</li>
+      <li>Keep <b>Play App Signing</b> on (the default). Google then holds the final app-signing key and your key is used only to upload.</li>
+      <li>New personal developer accounts must first run a <b>closed test</b> with a group of testers for some days before they can publish to everyone. Play Console shows the current requirements.</li>
+      <li>Upload the .aab in the testing track and invite your testers.</li>
+    </ol>
+    <h2>4. Fill in the store listing</h2>
+    <ul>
+      <li>Short and full description, app icon (512×512), feature graphic (1024×500) and at least two screenshots.</li>
+      <li>A <b>privacy policy</b> web address. Your app collects no data unless your own page does.</li>
+      <li>The content rating questionnaire, target audience, ads declaration and <b>Data safety</b> form.</li>
+    </ul>
+    <h2>5. Release and update</h2>
+    <p>When testing is done, apply for production and send the release for review. To update later, make a new .aab with the <b>same App ID</b>, the <b>same key</b> and a <b>higher version number</b>.</p>
+    <h2>Lost your key?</h2>
+    <p>With Play App Signing you can ask Google for an <b>upload key reset</b> in Play Console (Setup → App signing). Apps installed directly from an .apk can't be updated with a new key; they must be uninstalled first.</p>
+
+    <div class="cta"><b>Ready?</b> <a href="../#tool">Open the free converter</a>. It works in your browser and your files never leave your device.</div>
+  </article>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <div class="section support hidden" data-support><p>Html2ExeApk is free. If it helped you, a small tip keeps it running.</p></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Html2ExeApk</div>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../licenses.html">Licenses</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../assets/js/common.js"></script>
+</body>
+</html>

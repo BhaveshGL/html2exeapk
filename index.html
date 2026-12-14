@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Html2ExeApk – Convert HTML to EXE and APK free, in your browser</title>
+  <meta name="description" content="Turn an HTML page, HTML5 game or website link into a Windows .exe, an Android .apk and a Google Play .aab. Free, no sign-up, and your files never leave your device.">
+  <meta property="og:title" content="Html2ExeApk – HTML to EXE and APK converter">
+  <meta property="og:description" content="Turn HTML into a Windows .exe and an Android .apk, right in your browser. Free, private, no upload.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Html2ExeApk","applicationCategory":"DeveloperApplication",
+   "operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+   "description":"Convert an HTML page or HTML5 game into a Windows .exe, an Android .apk and a Google Play .aab, privately in your browser."}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="assets/img/icon-192.png" alt="" width="32" height="32">Html2ExeApk</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Converter</a>
+      <a href="guides/">Guides</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Convert HTML to EXE and APK</h1>
+    <p class="lead">Turn your web page, HTML5 game or <strong>website link</strong> into a <strong>Windows app (.exe)</strong>, an <strong>Android app (.apk)</strong> and a <strong>Google Play file (.aab)</strong>, right here in your browser.</p>
+    <ul class="badges">
+      <li>100% free</li><li>No sign-up</li><li>Files never uploaded</li><li>Works offline</li>
+    </ul>
+  </section>
+
+  <div class="wrap">
+    <section class="tool" id="tool" aria-label="Converter">
+      <noscript><div class="note err">This converter needs JavaScript. Please turn it on.</div></noscript>
+      <div id="unsupported" class="note err hidden">Your browser is too old for this converter. Please use a recent Chrome, Edge, Firefox or Safari.</div>
+
+      <!-- 1. Page -->
+      <div class="step">
+        <div class="step-title"><span class="step-num">1</span>Choose your web page or website</div>
+        <div class="tabs" role="tablist" aria-label="What to turn into an app">
+          <button type="button" role="tab" id="tabFiles" aria-selected="true" aria-controls="panelFiles">📁 Files on my device</button>
+          <button type="button" role="tab" id="tabLink" aria-selected="false" aria-controls="panelLink">🔗 Website link</button>
+        </div>
+        <div id="panelLink" role="tabpanel" aria-labelledby="tabLink" class="hidden">
+          <label class="field">Website address
+            <input type="url" id="webUrl" placeholder="https://example.com" autocomplete="url" spellcheck="false" inputmode="url">
+          </label>
+          <p class="hint">The app opens this website, so it <b>needs internet</b>. When the phone or PC is offline, a “Try again” screen is shown. Only make apps of websites that you own or have permission to use.</p>
+        </div>
+        <div id="panelFiles" role="tabpanel" aria-labelledby="tabFiles">
+        <div class="drop" id="drop">
+          <div class="row" style="justify-content:center">
+            <button class="btn" type="button" id="pickFile">📄 Choose an HTML file</button>
+            <button class="btn" type="button" id="pickFolder">📁 Choose a folder</button>
+          </div>
+          <p>…or drag and drop it here. Use <b>a folder</b> if your page has separate pictures, scripts or sounds.</p>
+          <input type="file" id="fileInput" accept=".html,.htm,text/html" class="sr-only" tabindex="-1">
+          <input type="file" id="folderInput" webkitdirectory multiple class="sr-only" tabindex="-1">
+        </div>
+        <div id="picked" class="picked hidden"></div>
+        <div id="entryRow" class="hidden" style="margin-top:10px">
+          <label class="field">Page to open first
+            <select id="entry"></select>
+          </label>
+        </div>
+        <div id="pageNote" class="note warn hidden"></div>
+        </div>
+      </div>
+
+      <!-- 2. Details -->
+      <div class="step">
+        <div class="step-title"><span class="step-num">2</span>Name and icon</div>
+        <div class="grid2">
+          <label class="field">App name
+            <input type="text" id="appName" maxlength="60" placeholder="My App" autocomplete="off">
+          </label>
+          <div>
+            <span class="field" style="font-weight:600">Icon <span class="hint" style="display:inline">(optional)</span></span>
+            <div class="row" style="margin-top:5px">
+              <div class="icon-preview" id="iconPreview" style="background-image:url(assets/img/icon-192.png)"></div>
+              <div>
+                <button class="btn btn-small" type="button" id="pickIcon">Choose a picture</button>
+                <button class="btn-link hidden" type="button" id="clearIcon">Use standard icon</button>
+                <span class="hint">PNG, JPG or ICO. Square pictures look best.</span>
+              </div>
+            </div>
+            <input type="file" id="iconInput" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,.ico" class="sr-only" tabindex="-1">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Outputs -->
+      <div class="step">
+        <div class="step-title"><span class="step-num">3</span>What do you want to make?</div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="wantExe" checked><span><b>Windows app (.exe)</b><small>For Windows 10 and 11 PCs</small></span></label>
+          <label class="check"><input type="checkbox" id="wantApk" checked><span><b>Android app (.apk)</b><small>Install on Android phones</small></span></label>
+          <label class="check"><input type="checkbox" id="wantAab"><span><b>Google Play file (.aab)</b><small>To upload to Google Play</small></span></label>
+        </div>
+
+        <details class="opts" id="genOpts">
+          <summary>Look and behaviour</summary>
+          <div class="inner">
+            <div class="grid2">
+              <label class="field">Background colour
+                <span class="row" style="margin-top:5px; flex-wrap:nowrap">
+                  <input type="color" id="bgColor" value="#000000" aria-label="Background colour">
+                  <span class="hint" style="margin:0">Shown while the app starts and behind your page.</span>
+                </span>
+              </label>
+              <div>
+                <span class="field" style="font-weight:600">Links to other websites</span>
+                <div class="radio-row" style="flex-direction:column; gap:6px">
+                  <label><input type="radio" name="links" value="browser" checked> Open in the normal web browser</label>
+                  <label><input type="radio" name="links" value="app"> Open inside the app</label>
+                </div>
+              </div>
+            </div>
+            <div class="radio-row" style="margin-top:12px">
+              <label class="inline-check"><input type="checkbox" id="zoom"> Allow zooming (pinch on phones, Ctrl + mouse wheel on PC)</label>
+            </div>
+          </div>
+        </details>
+
+        <details class="opts" id="winOpts">
+          <summary>Windows settings</summary>
+          <div class="inner">
+            <span class="field" style="font-weight:600">Open the window</span>
+            <div class="radio-row">
+              <label><input type="radio" name="winMode" value="normal" checked> Normal size</label>
+              <label><input type="radio" name="winMode" value="maximized"> Maximized</label>
+              <label><input type="radio" name="winMode" value="fullscreen"> Full screen</label>
+            </div>
+            <span class="hint">In the finished app, F11 switches full screen on and off.</span>
+            <div class="grid2" style="margin-top:12px">
+              <div class="grid2" style="gap:10px">
+                <label class="field">Window width
+                  <input type="number" id="winW" min="320" max="7680" step="10" value="1280">
+                </label>
+                <label class="field">Window height
+                  <input type="number" id="winH" min="240" max="4320" step="10" value="800">
+                </label>
+              </div>
+              <div class="radio-row" style="flex-direction:column; gap:6px; align-self:end">
+                <label class="inline-check"><input type="checkbox" id="resizable" checked> Window can be resized</label>
+                <label class="inline-check"><input type="checkbox" id="onTop"> Always stay on top of other windows</label>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="opts" id="andOpts">
+          <summary>Android settings</summary>
+          <div class="inner">
+            <div class="grid2">
+              <label class="field">App ID
+                <input type="text" id="appId" autocomplete="off" spellcheck="false" placeholder="com.yourname.myapp">
+                <span class="hint">Unique name like com.yourname.myapp. Keep it the same for updates.</span>
+              </label>
+              <div class="grid2" style="gap:10px">
+                <label class="field">Version number
+                  <input type="number" id="vCode" min="1" step="1" value="1">
+                  <span class="hint">Raise it for each update.</span>
+                </label>
+                <label class="field">Shown as
+                  <input type="text" id="vName" value="1.0" maxlength="20">
+                </label>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <span class="field" style="font-weight:600">Screen direction</span>
+              <div class="radio-row">
+                <label><input type="radio" name="orient" value="auto" checked> Turns with the phone</label>
+                <label><input type="radio" name="orient" value="portrait"> Upright</label>
+                <label><input type="radio" name="orient" value="landscape"> Sideways</label>
+              </div>
+            </div>
+            <div class="radio-row" style="margin-top:10px">
+              <label class="inline-check"><input type="checkbox" id="fullscreen" checked> Full screen (hide the phone's bars)</label>
+              <label class="inline-check"><input type="checkbox" id="keepOn"> Keep the screen on</label>
+            </div>
+            <div class="keybox" id="keyBox">
+              <b>🔑 Your signing key</b>
+              <div id="keyStatus" class="hint" style="font-size:.92rem"></div>
+              <div class="row">
+                <button class="btn btn-small" type="button" id="keyDownload">Download key backup</button>
+                <button class="btn btn-small" type="button" id="keyImport">Use my key file…</button>
+                <button class="btn-link btn-small" type="button" id="keyForget">Remove key from this browser</button>
+              </div>
+              <input type="file" id="keyInput" accept=".pem,.txt" multiple class="sr-only" tabindex="-1">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Make -->
+      <div class="make-row">
+        <div id="status" class="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="button" id="make">Make my app</button>
+      </div>
+      <div id="error" class="note err hidden" role="alert"></div>
+      <div id="results" class="results"></div>
+      <div id="afterNote" class="note hidden"></div>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <section class="section">
+      <h2>Why Html2ExeApk?</h2>
+      <div class="features">
+        <div class="feature"><h3>🔒 Private</h3><p>Your files are never uploaded. Everything happens inside your own browser, on your own device.</p></div>
+        <div class="feature"><h3>🖥️📱 Windows and Android</h3><p>Get a Windows .exe, an Android .apk and a Google Play .aab from the same page in one go.</p></div>
+        <div class="feature"><h3>⚡ Fast and free</h3><p>No sign-up, no waiting in a queue, no watermark. Your app is ready in seconds.</p></div>
+        <div class="feature"><h3>🎮 Great for HTML5 games</h3><p>3D (WebGL), canvas games, sound and saved progress all work in the finished apps.</p></div>
+        <div class="feature"><h3>✈️ Apps work offline</h3><p>Your page is packed inside the app, so it opens without internet.</p></div>
+        <div class="feature"><h3>🔗 Website to app</h3><p>Paste a website address and get an app that opens it, with a friendly “No internet” screen when offline.</p></div>
+        <div class="feature"><h3>🎨 Make it yours</h3><p>Your own name, icon, colours, window size, screen direction, zoom and link behaviour.</p></div>
+        <div class="feature"><h3>📂 Uploads, downloads and videos</h3><p>File pickers, downloads and full-screen videos work inside the apps.</p></div>
+        <div class="feature"><h3>🔑 Signed with your own key</h3><p>Android apps are signed with a key only you hold, so you can update them and publish on Google Play.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Choose your page or website.</b> Pick an .html file, the folder that holds your page and its files, or paste a website link.</li>
+        <li><b>Give it a name and an icon.</b> The name appears under the icon on the phone and on the Windows window.</li>
+        <li><b>Click “Make my app”.</b> Download the .exe for Windows, the .apk for Android phones, or the .aab for Google Play.</li>
+      </ol>
+      <p>Need help? Read <a href="guides/install-apk.html">how to install an APK on your phone</a> or <a href="guides/publish-google-play.html">how to publish on Google Play</a>.</p>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2>Questions and answers</h2>
+      <details><summary>Is it really free?</summary><div>Yes. There is no cost, no sign-up and no watermark. The site may show ads to cover its costs.</div></details>
+      <details><summary>Are my files uploaded anywhere?</summary><div>No. The converter runs entirely in your browser. Your page, pictures and apps never leave your device. You can even disconnect from the internet after the page has loaded.</div></details>
+      <details><summary>Can I turn a website into an app?</summary><div>Yes: choose <b>Website link</b> and paste the address. The app opens that website, so it needs internet; links to other websites open in the normal browser unless you choose otherwise. Some sign-in pages, such as “Sign in with Google”, don't allow being opened inside apps. Google Play may reject apps that only show a website you don't own, or that add nothing to it, so publish website apps only for your own sites.</div></details>
+      <details><summary>Which pages work?</summary><div>Pages made with HTML, CSS and JavaScript, including canvas and WebGL games (for example made with Phaser, PixiJS, Three.js or Construct HTML5 exports). If your page loads things from the internet, such as online fonts or videos, those parts still need internet in the app.</div></details>
+      <details><summary>Windows says “Windows protected your PC”. Is that safe?</summary><div>Windows shows this for any new program that isn't signed by a known company. Click <b>More info</b>, then <b>Run anyway</b>. Your browser may also ask you to keep the downloaded file. See the <a href="guides/html-to-exe.html">Windows guide</a>.</div></details>
+      <details><summary>What is the signing key?</summary><div>Android only installs apps that are signed. The first time you make an Android app, a key is created and kept in this browser. <b>Download the backup and keep it safe:</b> you need the same key to update your app later, on phones and on Google Play.</div></details>
+      <details><summary>Which Android versions are supported?</summary><div>Android 7.0 and newer. The apps meet Google Play's current target API requirement (Android 16, API level 36).</div></details>
+      <details><summary>Can I publish the .aab on Google Play?</summary><div>Yes, with your own Google Play developer account. Google's rules about store listings and app quality still apply. Read the <a href="guides/publish-google-play.html">Google Play guide</a>.</div></details>
+      <details><summary>Can I convert someone else's website or game?</summary><div>Only if you own it or have permission. Respect copyright, especially if you share or publish the app.</div></details>
+    </section>
+
+    <section class="section support hidden" data-support>
+      <h2>Like Html2ExeApk?</h2>
+      <p>It's free and made by one person. A small tip helps keep it running.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true"></div>
+  </div>
+</main>
+
+<dialog id="keyDialog">
+  <h2 style="margin-top:0">🔑 Save your signing key</h2>
+  <p>A signing key for your Android apps was just created. It is kept in this browser, but browsers can lose it (for example if you clear your history).</p>
+  <p><b>Download the backup and keep it somewhere safe</b> (USB stick, Google Drive…). You need the same key to update your app later. Never share it with anyone.</p>
+  <div class="row" style="justify-content:flex-end; margin-top:18px">
+    <button class="btn" type="button" id="dlgDownload">Download key backup</button>
+    <button class="btn btn-primary" type="button" id="dlgDone" disabled>I saved it, continue</button>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Html2ExeApk</div>
+    <nav aria-label="Footer">
+      <a href="guides/">Guides</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licenses.html">Licenses</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="assets/js/common.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to turn an HTML5 game into an Android app | Html2ExeApk</title>
+  <meta name="description" content="Step by step: package your HTML5, JavaScript or WebGL game as an Android APK you can install or publish on Google Play.">
+  <meta property="og:title" content="How to turn an HTML5 game into an Android app | Html2ExeApk">
+  <meta property="og:description" content="Step by step: package your HTML5, JavaScript or WebGL game as an Android APK you can install or publish on Google Play.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32">Html2ExeApk</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../">Converter</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap narrow">
+  <p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a></p>
+  <article class="doc">
+    <h1>How to turn an HTML5 game into an Android app</h1>
+
+    <p>Made a game with HTML, CSS and JavaScript? It can become a real Android app that installs from an icon, runs full screen and works without internet. Engines such as Phaser, PixiJS, Three.js, Babylon.js, Construct or GDevelop (HTML5 export) all produce exactly this kind of game.</p>
+    <h2>1. Get your game folder ready</h2>
+    <ul>
+      <li>Put the game's <code>index.html</code> and everything it uses (scripts, pictures, sounds, fonts) in <b>one folder</b>.</li>
+      <li>Links between files should be <b>relative</b>, such as <code>img/player.png</code>, not <code>C:\Users\…</code> or <code>/img/player.png</code>.</li>
+      <li>Things loaded from the internet (online fonts, CDNs, ads, leaderboards) only work while the phone is online. For a fully offline game, download those files into your folder.</li>
+    </ul>
+    <h2>2. Make the app</h2>
+    <ol>
+      <li>Open the <a href="../#tool">converter</a> and click <b>Choose a folder</b>. Pick your game folder.</li>
+      <li>Type the game's name and choose an icon (a square picture of 512×512 pixels or more looks best).</li>
+      <li>Tick <b>Android app (.apk)</b>. Open <b>Android settings</b> and choose the screen direction: <i>Sideways</i> for most action games, <i>Upright</i> for puzzle and tapping games.</li>
+      <li>Leave <b>Full screen</b> on so the phone's bars are hidden.</li>
+      <li>Click <b>Make my app</b>. The first time, you'll be asked to <b>save your signing key</b>. Keep that file safe.</li>
+    </ol>
+    <h2>3. Try it on your phone</h2>
+    <p>Copy the .apk to your phone and install it. See <a href="install-apk.html">how to install an APK</a>.</p>
+    <h2>Tips for games on phones</h2>
+    <ul>
+      <li><b>Touch controls:</b> phones have no keyboard. Add on-screen buttons or tap/swipe controls, and listen to <code>pointerdown</code> or <code>touchstart</code> events.</li>
+      <li><b>Sound:</b> phones only play sound after the first tap. Start your music from a “Tap to play” screen.</li>
+      <li><b>Saving progress:</b> <code>localStorage</code> and <code>IndexedDB</code> work and are kept between launches.</li>
+      <li><b>Screen sizes:</b> use <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> and scale your canvas to the window.</li>
+      <li><b>Back button:</b> the phone's back button goes back in your page's history first, then closes the app.</li>
+      <li><b>Updates:</b> to update an installed app, make it again with the <b>same App ID</b>, a <b>higher version number</b> and the <b>same signing key</b>.</li>
+    </ul>
+    <h2>Publishing on Google Play</h2>
+    <p>Tick <b>Google Play file (.aab)</b> as well, then follow the <a href="publish-google-play.html">Google Play guide</a>.</p>
+
+    <div class="cta"><b>Ready?</b> <a href="../#tool">Open the free converter</a>. It works in your browser and your files never leave your device.</div>
+  </article>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <div class="section support hidden" data-support><p>Html2ExeApk is free. If it helped you, a small tip keeps it running.</p></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Html2ExeApk</div>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../licenses.html">Licenses</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../assets/js/common.js"></script>
+</body>
+</html>
