@@ -4,7 +4,7 @@ export const SITE = {
 
   // Your Ko-fi or Buy Me a Coffee page. Leave "" to hide the support button.
   // Example: "https://ko-fi.com/yourname"
-  supportUrl: "",
+  supportUrl:"https://ko-fi.com/html2exeapk",
   supportLabel: "☕ Support Html2ExeApk",
 
   // Google AdSense publisher ID, after Google approves your site. Leave "" for no ads.
